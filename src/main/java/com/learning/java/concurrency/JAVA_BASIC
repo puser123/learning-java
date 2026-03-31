@@ -1,0 +1,218 @@
+
+TOPICS
+
+1. Threading
+2. Locking
+3. Executor/Fork/Join/ Future / Completable Future.
+4. Locking in Java
+5. Collection Framework in Java
+6. HashMap, HashTable, ConcurrentHashMap
+7. Blocking Queue
+8. Spring Boot
+9. SOLID
+10. Java Stream API
+11. JAVA Keywords
+
+------ ------------------------------  JAVA Collection Framework -------------------
+------------------------------------------------------------------------------------
+- Java collection framework provides set of interfaces and classes with implementation of multiple data structures
+- Interfaces are
+    - Collection
+        Inherited by - List
+                    - Set
+                        - Inherited by SortedSet
+                    - Queue
+                        - Inherited by Deque
+    - Map
+        - SortedMap
+    - Iterator
+        - ListIterator
+
+- Classes
+    - List Interface
+        - ArrayList
+        - LinkedList
+    - Set Interface
+        - HashSet<>();
+    - SortedSet Interface
+        - new TreeSet<>();
+    - Map Interface
+            - HashMap<>();
+                - HashMap does not provide any concurrency support
+                - it is not thread safe, lead to race condition
+    - SortedMap Interface
+        - new TreeMap<>();
+    - Queue
+        - new LinkedList<>();
+    - Deque
+        - new LinkedList<>();
+    - PriorityQueue pq
+        - new PriorityQueue<>((b,a) -> {})
+    - Stack
+        - new ArrayList<>();
+        - new LinkedList<>(); //Check on this once
+    - LinkedHashMap
+        - new LinkedHashMap<>() // Maintains the order of insertion or order of access any,  based on flag.
+    - Map<>
+        - new ConcurrentHashMap<>
+            - Read operations are lock free
+            - For write lock is obtained but at bucket level
+            - Default concurrency is 16 i.e map is divided into 16 blocks
+            - write operation are synchronised per block by exclusive lock.
+
+
+
+------ ------------------------------  Threading -----------------------------------
+------------------------------------------------------------------------------------
+
+
+--- Executor Service
+https://dzone.com/articles/deep-dive-into-java-executorservice#:~:text=The%20ExecutorService%20in%20Java%20provides,the%20logic%20of%20their%20tasks.
+
+ExecutorService - an interface and declare method for execute
+Executors - A factory class to create and manage executor instance.
+Provided Classes
+- FixedThreadPool
+    - Task can be submitted and executed
+    - If no task thread remains idle
+    - If there are lot of task, those task are put into a blocking Queue and would get executed
+    - syntaxn
+        - ExecutorService service = Executors.newFixedThreadPool(3); // Thread count = 3
+        - service.submit(new Thread(runnableClass));
+        - service.submit(() -> {} ) ; // Lambda interface.
+- CachedThreadPool
+    - unbounded thread pool automatically adjust thread count based on load
+    - Task are handed directly to thread not to the queue
+    - If thread remains idle, they might be terminated.
+    - Might use all of the CPU
+    - syntax
+        - ExecutorService service = Executors.newCachedThreadPool();
+        - Similar to fixedThreadPool
+- SingleThreadPoolExecutor
+    - Creates a single worker thread
+    - same as to newFixedThreadPool(1)
+    - useful for those which requires serialization
+    - or have dependency on each other
+    - syntax
+        - ExecutorService service = Executors.newSingleThreadExecutor();
+- ScheduledThreadPool
+    - can schedule task in future
+    - syntax
+        - ScheduledExecutorService service = Executors.newSingleThreadExecutor();
+        - service.schedule(new Thread(runnable instance), intial_delay, period_delay, time_unit);
+- new WorkStealingPool
+
+Methods in ExecutorService Interface
+
+- execute(Runnable command)
+ExecutorService executor = Executors.newFixedThreadPool(5);
+executor.execute(() -> {
+    System.out.println("Task executed asynchronously");
+});
+
+- submit(Callable<T> task)
+
+ExecutorService executor = Executors.newSingleThreadExecutor();
+Future<Integer> future = executor.submit(() -> {
+    // Task logic
+    return 42;
+});
+- shutdown() - shutdown executor service instance, allowing previously submitted task to complete.
+- shutdownNow()- force shutdown now
+- awaitTermination(long timeout, TimeUnit unit); - Blocks the calling thread until all task have been completed or timeout occurred.
+
+------- Deep Dive into Scheduled Thread Pool Executor
+https://levelup.gitconnected.com/dive-deep-into-scheduledexecutorservices-internals-5147b46910e5
+
+- Uses thread workers and a priority blocking queue
+
+As scheduled thread pool executor can be used for task scheduling service, we will deep dive into the details for this.
+ScheduledExecutorService provides multiple method for thread scheduling
+- Single task with delay
+scheduledExecutorService.schedule(() -> {}, delay_time, time_unit);
+- Instant task
+scheduledExecutorService.submit(() -> {});
+- recurring task
+scheduledExecutorService.scheduleAtFixRate(() -> {}, intial_delay, period_delay, time_unit)
+    - This just schedule task with period delay without waiting for previous instance to complete.
+    - This scheduled task at period_delay, period_delay, period_delay
+scheduledExecutorService.scheduledWithFixDelay(() -> {}, intial_delay, period_delay, time_unit)
+    - This schedule task once at task complete+period delay, task complete+period delay, task complete+period delay
+
+-- Distributed Job schedular
+https://docs.spring.io/spring-boot/reference/io/quartz.html
+
+
+--runnable, callable
+-- callable can be used with ExecutorService to get result from thread.
+
+
+
+------ ------------------------------  LOCKING -----------------------------------
+------------------------------------------------------------------------------------
+- synchronized block
+
+
+- lock interface provided by java
+	- ReentranktLock lock
+		- lock.lock(), single thread can do this multiple time like lock.lock(), lock.lock()
+		- Thread have to do unlock two times if locked two times.
+		- lock.unlock()
+		- same thread can use multiple time
+
+		- provide mutual exclusion
+		- thread ownership
+		- provide fairness
+		- fine grained waitings
+		- as the name suggest reentrancy i.e same thread can acquire the lock again
+- ReadWriteLock Interface
+    - Allows multiple thread to hold read lock simultaneously
+    - But if any thread have obtained write lock , no thread can obtain read lock.
+    ReadWriteLock rwLock = new ReentrantReadWriteLock();
+    Lock readLock = rwLock.readLock();
+    Lock writeLock = rwLock.writeLock();
+    readLock.lock();
+    try {
+        // Perform read operations
+    } finally {
+        readLock.unlock();
+    }
+    - If thread is interrupted lock will remain locked
+
+
+-
+
+- semaphore
+	- Two type binary semaphore and counted semaphore
+	- purpose is to allow n number of thread to a code.
+	- Seamphore sem = new Semaphore(1)
+	- Same thread cannot acquire the lock again.
+	- Same thread cannot do semaphore.acquire(), semaphore.acquire() two time, second one will be blocked.
+	- semaphore
+    	- binary semaphore
+    	- counted semaphore
+
+
+- countDownLatch
+
+
+
+Thread synchronization
+
+- synchronized keyword
+
+
+--------------- Runnable, Callable, Predicate, Functions, BiFunction, etc- -------
+Runnable
+- run method
+- does not throw checked exception
+Callable
+- call method
+
+Java 8 functional interfaces
+Predicate<T>
+Function<T, R>
+Consumer<T>
+Supplier<T>
+
+-

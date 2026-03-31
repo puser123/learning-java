@@ -1,0 +1,7 @@
+
+Shopping Cart System
+Entities and Relationships: What are the main entities involved, such as products, users, and carts? How do they interact with each other?
+Cart Operations: How would you handle adding, updating, and removing items in the cart? What methods ensure these operations are efficient?
+Checkout Process: How do you manage the checkout process, including payment processing and order confirmation?
+User Experience: How would you design the user experience to be intuitive and user-friendly?
+

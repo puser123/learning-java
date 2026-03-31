@@ -1,0 +1,43 @@
+OOPS Concept
+
+
+
+SOLID
+S
+O
+L
+I
+D
+
+
+
+
+Design Patterns
+
+- Creational design pattern
+  - Simple Factory
+  - Abstract Factory
+  - Factory Method pattern
+  - Builder Pattern
+  - Singleton
+  - Prototype
+
+- Structural Design Pattern
+  - Adapter
+  - Composite Design Pattern
+  - Facade Pattern
+  - Bridge Pattern
+  - Decorator Pattern
+  - FlyWeight
+  - Proxy Pattern
+
+- Behavioural Design Pattern
+    - Chain of Responsibility
+    - Command Design Pattern
+    - Strategy
+    - Template Design Pattern
+    - Iterator Design Pattern
+    - Observer Pattern
+    - State Pattern
+    - Visitor Pattern
+    - Mediator Pattern.

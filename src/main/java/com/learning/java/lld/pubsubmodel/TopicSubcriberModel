@@ -1,0 +1,38 @@
+
+
+There is a broker service which handles
+
+Broker
+- topic Name -> topicHandler
+
+Topic
+- topic name
+- List of all subscriber
+TopicSubscriber
+- subscriber information
+    - name
+    - id
+    - offSet
+    - will have methods to consumeMessages
+
+TopicHandler
+- will be responsible to keep topic information
+- wil be responsible to start subscriberWorkers or add subscriber workers.
+
+
+SubscriberWorker
+- This is a thread which will be running to consume message from Topic
+- will have
+    - topic
+     - topicSubscriber
+- based on current OffSet of the subscriber and topic message List length,
+- It will consume the message or wait
+
+This architecture basically supports
+multiple topic
+- single topic and multiple subscriber
+- each subscriber having their own multiple threads of subscriberWorker, which can be used to consume messages in parallel.
+- currently single thread
+- subscriberWorker have locks on topicSubscriberObject.
+
+
